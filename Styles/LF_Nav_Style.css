@@ -1,0 +1,189 @@
+/* 
+   NAV
+   ----------------
+
+   'Nav' , the nav bar, relies on four variables:
+   --Nav_Hover             ~      Whether hovering over the nav bar (not possible on touchscreen)
+   --Shade_Button_Hover    ~      Whether hovering over the shade button (not possible on touchscreen)
+      *If the shade is only open due to hovering over the nav bar, it should collapse when hovering over the shade button,
+       so that the shade button can be clicked to 'lock' it open. Without this, it would render the shade button useless and confusing.
+       As the user hovers to press the button, the menu unfolds, then it can only 'lock' the menu closed. On touchscreens, a hover happens
+       just before a touch, so it would seem as though the button did nothing and no shade would unfold.
+   --Shade_Open            ~     Whether the shade is open.
+      *If the shade is open due to hovering, the shade button should display a neutral symbol to imply it has no effect (≡). If the shade is
+      closed, the shade button should display a symbol to imply it can be pressed to open the shade (˅). If the shade is locked open because
+      the shade button was pressed, the shade button should display a symbol to imply it can be pressed to close the shade (˄).
+   --Shade_Locked          ~     Whether the shade locked in its current position, ignoring hover.
+      *If the shade is open because the shade button was pressed, then it stays open as the user stops hovering. If the shade is open
+      it should not respond to hovering over it as a way to open or close it. A special behaviour takes over when closing the shade, keeping
+      it locked closed until no longer hovering over the nav bar. This keeps the shade from immediately re-opening when the shade button is
+      pressed to close it.
+
+   By using Javascript to set these actively, a type of check can be preformed for the conditions of each visual change.
+*/
+
+/* STYLES */
+#Nav {
+    display: table;
+    z-index: 5000;
+    transition: all 0.5s ease-in-out;
+    width: 100%;
+    position: fixed;
+    top: 0vh;
+    box-shadow: var(--Shadow_Thin);
+    border-radius: 0px 0px 16px 16px;
+    background-color: hsl(0, 0%, 5%);
+    padding: 2px;
+    font-family: Orbitron;
+}
+
+#Nav_Hotbar {
+    display: flex;
+}
+
+#Nav_Dropdown {
+    visibility: collapse;
+}
+
+#Nav_Current_Page_Label {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    height: 32px;
+    color: var(--Dark-Bright);
+    font-size: 24px;
+    text-align: center;
+    text-shadow: var(--Shadow_Thin);
+    vertical-align: bottom;
+}
+
+#Nav_Spacer_Core {
+    margin-left: auto;
+}
+
+.Nav_Spacer_Small {
+    display: inline-block;
+    padding: 0;
+    height: 32px;
+    width: 8px;
+}
+
+.Nav_Spacer_Medium {
+    display: inline-block;
+    padding: 0;
+    height: 32px;
+    width: 64px;
+}
+
+#Nav_Alternates_Holder ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.Nav_Alternates {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+    .Nav_Alternates svg {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: var(--Dark-Bright);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .Nav_Alternates span {
+        font-size: 16px;
+        color: var(--Dark-Bright);
+        line-height: 1;
+    }
+
+.Nav_Icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--Dark-Bright);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    cursor: pointer;
+}
+
+#Nav_Shade_Down {
+    display: none;
+}
+
+#Nav_Shade_Up {
+    display: none;
+}
+
+/* ANIMATIONS */
+/* Triggered when hovering over the closed nav bar, the shade button was not pressed, so the shade is not locked closed.
+   This style stops if the user hovers over the shade button.
+   (auto-open on hover) 
+*/
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: true;"], [style*="--Shade_Open: false;"], [style*="--Shade_Locked: true;"] ) #Nav,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav {
+    border-radius: 0px 0px 16px 16px;
+}
+
+/* Show the label for the current page once the shade has been unfurled */
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: true;"], [style*="--Shade_Open: false;"], [style*="--Shade_Locked: true;"] ) #Nav_Current_Page_Label,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Current_Page_Label {
+    display: flex;
+}
+
+/* Triggered when opening the shade. (unfurl) */
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: true;"], [style*="--Shade_Open: false;"], [style*="--Shade_Locked: true;"] ) #Nav_Dropdown,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Dropdown {
+    visibility: visible;
+    height: auto;
+    animation-name: delay-show-overflow;
+    animation-duration: 1.25s;
+    overflow: visible;
+}
+
+/* Triggered when opening the shade. (show current page name) */
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: true;"], [style*="--Shade_Open: false;"], [style*="--Shade_Locked: true;"] ) #Nav_Header,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Header {
+    bottom: 200%;
+    animation: delay-bump-up 0.25s;
+}
+
+/* Triggered when hovering over the shade button with shade closed. (hide default and up-arrow icons) */
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: false;"], [style*="--Shade_Open: true;"] ) #Nav_Shade_Default,
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: false;"], [style*="--Shade_Open: true;"] ) #Nav_Shade_Up {
+    display: none;
+}
+/* Triggered when hovering over the shade button with shade closed. (show down-arrow) */
+:root[style*="--Nav_Hover: true;"]:not( [style*="--Shade_Button_Hover: false;"], [style*="--Shade_Open: true;"] ) #Nav_Shade_Down {
+    display: block;
+}
+
+/* Triggered when the shade is locked open. (hide default and down-arrow icons, as well as hotbar icons) */
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Shade_Default,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Shade_Down,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Alternates_Icon_1,
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Alternates_Icon_2 {
+    display: none;
+}
+/* Triggered when the shade is locked open. (show up-arrow) */
+:root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Shade_Up {
+    display: block;
+}

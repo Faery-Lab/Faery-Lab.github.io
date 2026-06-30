@@ -1,0 +1,163 @@
+/* Default/Desktop */
+@font-face { font-family: Cookie; src: url('../Assets/Fonts/Cookie.ttf'); }
+@font-face { font-family: Orbitron; src: url('../Assets/Fonts/Orbitron_Black.ttf'); }
+
+@keyframes delay-show-overflow { from { overflow: hidden; } }
+@keyframes delay-bump-up { from { bottom: 100%; } }
+@keyframes delay-bump-down { from { bottom: 200%; } }
+@keyframes Fade_In { from {opacity: .4} to {opacity: 1} }
+
+:root {
+    /* rem unit definition - based on the font size of the root element */
+    font-size: 24px;
+    /* Whether or not to use the navbar feature highlighter tool. How this works is detailed in LF_Nav_Controller.js. */
+    --Nav_Feature_Highlight: false;
+    /* Basic variables */
+    --Format: Classic;
+    --Mode: Desktop;
+    /* Blob Mask */
+    --blob-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5120 5120'><path d='M1340 11 c-336 29 -545 94 -745 232 -106 73 -162 123 -259 232 -133 149 -245 382 -280 580 -39 219 -49 358 -50 655 -1 297 6 397 44 645 10 66 21 142 24 170 19 152 163 647 235 809 10 23 29 70 41 104 25 73 194 414 238 482 16 25 51 81 77 125 84 136 285 395 385 495 52 53 136 129 185 170 50 41 92 77 95 80 11 13 139 99 185 126 121 70 279 134 408 166 111 26 157 32 286 36 160 4 238 -3 391 -39 131 -31 187 -48 290 -91 52 -22 103 -41 113 -43 10 -2 57 -25 105 -52 48 -26 101 -53 117 -61 17 -8 68 -38 115 -66 47 -28 97 -58 113 -66 15 -8 46 -30 70 -48 23 -17 74 -55 112 -84 289 -214 566 -470 755 -700 56 -68 119 -144 141 -171 38 -45 239 -333 239 -342 0 -2 32 -59 70 -126 39 -68 70 -126 70 -131 0 -4 17 -45 38 -90 58 -124 89 -211 122 -341 44 -179 53 -260 47 -435 -4 -131 -10 -177 -36 -277 -17 -66 -36 -134 -42 -150 -25 -67 -144 -293 -178 -340 -195 -264 -255 -331 -442 -490 -202 -172 -328 -264 -495 -361 -92 -54 -136 -78 -299 -162 -209 -109 -571 -242 -860 -316 -224 -57 -262 -65 -348 -76 -45 -5 -111 -14 -147 -20 -240 -37 -677 -51 -930 -29z' fill='black'/></svg>");
+    
+    /* Dark mode color scheme */
+    --Dark: 360;
+    --Dark-Shadow: hsl(var(--Dark), 0%, 10%);
+    --Dark-Dark: hsl(var(--Dark), 0%, 25%);
+    --Dark-Plain: hsl(var(--Dark), 0%, 50%);
+    --Dark-Bright: hsl(var(--Dark), 0%, 75%);
+    --Dark-Sheen: hsl(var(--Dark), 0%, 90%);
+    --Dark-Outline: -0.1rem -0.1rem 0px var(--Dark-Shadow), 0.1rem -0.1rem 0px var(--Dark-Shadow), -0.1rem 0.1rem 0px var(--Dark-Shadow), 0.1rem 0.1rem 0px var(--Dark-Shadow);
+
+    --Primary: 200;
+    --Primary-Shadow: hsl(var(--Primary), 30%, 10%);
+    --Primary-Dark: hsl(var(--Primary), 30%, 25%);
+    --Primary-Plain: hsl(var(--Primary), 30%, 50%);
+    --Primary-Bright: hsl(var(--Primary), 30%, 75%);
+    --Primary-Outline: -0.1rem -0.1rem 0px var(--Primary-Shadow), 0.1rem -0.1rem 0px var(--Primary-Shadow), -0.1rem 0.1rem 0px var(--Primary-Shadow), 0.1rem 0.1rem 0px var(--Primary-Shadow);
+    
+    --Secondary: 300;
+    --Secondary-Shadow: hsl(var(--Secondary), 30%, 10%);
+    --Secondary-Dark: hsl(var(--Secondary), 30%, 25%);
+    --Secondary-Plain: hsl(var(--Secondary), 30%, 50%);
+    --Secondary-Bright: hsl(var(--Secondary), 30%, 75%);
+    --Secondary-Outline: -0.1rem -0.1rem 0px var(--Secondary-Shadow), 0.1rem -0.1rem 0px var(--Secondary-Shadow), -0.1rem 0.1rem 0px var(--Secondary-Shadow), 0.1rem 0.1rem 0px var(--Secondary-Shadow);
+
+       /* Shadows */
+    --Shadow_Thin: 8px 8px 8px hsla(0, 0%, 0%, 0.25), 16px 16px 16px hsla(0, 0%, 0%, 0.125);
+    --Shadow_Thick: 16px 16px 16px hsla(0, 0%, 0%, 0.25), 32px 32px 32px hsla(0, 0%, 0%, 0.125);
+}
+
+.PrimaryFont {
+    color: var(--Primary-Bright);
+    text-shadow: var(--Primary-Outline);
+}
+
+.SecondaryFont {
+    color: var(--Secondary-Bright);
+    text-shadow: var(--Secondary-Outline);
+}
+
+/* Default Page Styles */
+html, body {
+   position: relative;
+   left:0;
+   right:0;
+   background-image: url(../Assets/Images/Background_Dark.png);
+   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center;
+}
+body {
+   display: block;
+   margin: 0vw;
+}
+
+
+/* GENERAL STYLES */
+
+.dark-box {
+    border-radius: 2vw;
+    box-shadow: var(--Shadow_Thick);
+    background-color: hsl(0, 0%, 10%);
+    margin: 5%;
+}
+
+/* Blob-shaped image with a border, a caption, and a subcaption */
+.blob {
+    width: auto;
+    height: auto;
+    margin: auto auto;
+}
+
+.blob-border-wrapper {
+    width: 256px;
+    height: 256px;
+    background-color: #3b82f6;
+    padding: 5px;
+    /* Apply the mask to the outer frame */
+    mask-image: var(--blob-mask);
+    mask-size: contain;
+    -webkit-mask-image: var(--blob-mask);
+    -webkit-mask-size: contain;
+    clip-path: url(#blob-clip);
+}
+
+.blob-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Apply mask to the inner image */
+    mask-image: var(--blob-mask);
+    mask-size: contain;
+    -webkit-mask-image: var(--blob-mask);
+    -webkit-mask-size: contain;
+    transition: transform 0.3s ease;
+}
+
+.blob-border-wrapper:hover .blob-image {
+    transform: scale(1.05);
+    transform-origin: center;
+    cursor: pointer;
+}
+
+.blob-caption {
+    font-family: Cookie;
+    font-size: 2rem;
+    text-align: center;
+    text-shadow: var(--Shadow_Thin);
+    vertical-align: bottom;
+    padding: 1%;
+    margin: 0%;
+}
+
+.blob-subcaption {
+    font-family: Cookie;
+    font-size: 1rem;
+    text-align: center;
+    text-shadow: var(--Shadow_Thin);
+    vertical-align: bottom;
+    padding: 1%;
+    margin: 0%;
+}
+
+/* 'More coming soon' toast */
+#Toast_Bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+
+
+
+

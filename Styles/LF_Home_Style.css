@@ -1,0 +1,57 @@
+#Home {
+}
+
+#Main_Panel {
+    width: 100%;
+    height: 100vh;
+}
+
+#Main_Panel_Sidebar {
+    width: 20%;
+}
+
+    #Main_Panel_Sidebar div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4px;
+        width: 128px;
+        height: 128px;
+        margin: auto;
+    }
+
+#Main_Panel_Profile {
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    gap: 40px;
+    margin: 0;
+}
+
+#Main_Panel_About {
+    max-width: 300px;
+    color: var(--Color-Bright);
+    margin: auto auto auto 12.5%;
+    text-align: center;
+}
+    #Main_Panel_About h2 {
+        font-size: 1.5rem;
+        font-family: Orbitron;
+    }
+    #Main_Panel_About p {
+        font-size: 0.75rem;
+        font-family: Orbitron;
+    }
+
+#Icon_Github {
+    cursor: pointer;
+}
+
+#Main_Panel_Picture {
+}
+
+#Blob_Clip {
+}
+
+
+
