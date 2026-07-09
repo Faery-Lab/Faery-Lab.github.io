@@ -134,6 +134,7 @@
 }
 
 /* ANIMATIONS */
+
 /* Triggered when hovering over the closed nav bar, the shade button was not pressed, so the shade is not locked closed.
    This style stops if the user hovers over the shade button.
    (auto-open on hover) 
@@ -186,4 +187,65 @@
 /* Triggered when the shade is locked open. (show up-arrow) */
 :root[style*="--Shade_Locked: true;"]:not( [style*="--Shade_Open: false;"] ) #Nav_Shade_Up {
     display: block;
+}
+
+
+/* MOBILE & TABLET */
+@media screen and (max-width: 768px) {
+    #Nav {
+        padding: 6px 12px;
+    }
+
+    #Nav_Hotbar {
+        width: 100%;
+        align-items: center;
+    }
+
+    #Nav_Spacer_Core {
+        display: block !important;
+    }
+
+    .Nav_Spacer_Medium,
+    .Nav_Spacer_Small {
+        display: none !important;
+    }
+
+    .Nav_Icon {
+        width: 32px;
+        height: 32px;
+        padding: 6px;
+    }
+
+    #Nav_Alternates_Holder ul {
+        margin: 15px 0;
+        width: 100%;
+    }
+
+    .Nav_Alternates {
+        padding: 12px 16px;
+    }
+
+    /* ANIMATIONS */
+
+    /* Triggered when opening the shade. (unfurl) */
+    :root[style*="--Shade_Open: true;"] #Nav_Dropdown {
+        visibility: visible !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Show the label for the current page once the shade has been unfurled */
+    :root[style*="--Shade_Open: true;"] #Nav_Current_Page_Label {
+        display: flex !important;
+    }
+
+    /* Triggered when the shade is locked open. (hide default and down-arrow icons, as well as hotbar icons) */
+    :root[style*="--Shade_Open: true;"] #Nav_Shade_Default {
+        display: none !important;
+    }
+
+    /* Triggered when the shade is locked open. (show up-arrow) */
+    :root[style*="--Shade_Open: true;"] #Nav_Shade_Up {
+        display: block !important;
+    }
 }
